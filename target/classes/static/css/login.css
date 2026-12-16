@@ -1,0 +1,74 @@
+main{
+	  background-image:url(../images/login-background.png);
+ 
+	
+}
+.login-page {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+
+}
+
+.form-box {
+  margin: 0 auto;
+  background:linear-gradient(180deg, #0b0b0f 5%, rgba(11, 11, 15, .8) 55%, rgba(11, 11, 15, .15)), linear-gradient(0deg, #0b0b0f, transparent 60%);
+}
+
+.login-subtitle {
+  text-align: center;
+  color: #a5a5b0;
+  font-size: 14px;
+  margin-top: -15px;
+  margin-bottom: 22px;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 12px;
+}
+
+.login-options a,
+.form-box .signup-link a {
+  color: #f10303;
+}
+
+.login-options a:hover,
+.form-box .signup-link a:hover {
+  text-decoration: underline;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.remember input {
+  width: auto;
+  margin: 0;
+  accent-color: #f10303;
+}
+
+.form-box .error-message {
+  color: #f10303;
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.form-box .signup-link {
+  margin-top: 22px;
+}
+
+button:hover {
+  background: rgb(168, 26, 52);
+  cursor:pointer;
+}

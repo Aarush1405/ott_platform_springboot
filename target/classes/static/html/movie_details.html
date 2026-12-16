@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+    <title>Movie Details | StreamVerse</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="https://kit.fontawesome.com/71a06f9aff.js"
+        crossorigin="anonymous"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="/js/script.js"></script>
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <main class="container">
+
+        <!-- Movie / Series Details -->
+        <div class="detail" id="detailContainer">
+
+            <div style="opacity:0.4; background:#333; height:400px;
+                width:300px; border-radius:8px;">
+            </div>
+
+        </div>
+
+        <!-- SERIES SEASONS AND EPISODES SECTION -->
+        <section id="seriesSection" style="display:none; margin-top:40px;">
+
+            <h2 style="color:#fff; margin-bottom:20px;">
+                Seasons & Episodes
+            </h2>
+
+            <!-- Season Selector -->
+            <div class="season-selector" style="margin-bottom:25px;">
+
+                <select id="seasonSelect"
+                    style="padding:12px 18px; border-radius:6px;
+                    background:#222; color:#fff; border:1px solid #444;
+                    font-size:15px; cursor:pointer;">
+
+                    <option value="">Select Season</option>
+
+                </select>
+
+            </div>
+
+            <!-- Episodes List -->
+            <div id="episodeList" class="episode-list">
+
+                <!-- AJAX se episodes load honge -->
+
+            </div>
+
+        </section>
+
+        <!-- VIDEO PLAYER SECTION -->
+        <div id="videoPlayerSection"
+            style="display:none; margin-top:30px; text-align:center;">
+
+            <h3 id="nowPlayingTitle"
+                style="color:#fff; margin-bottom:15px;">
+                Now Playing
+            </h3>
+
+            <iframe id="videoIframe"
+                width="100%"
+                height="500"
+                src=""
+                frameborder="0"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+                style="border-radius:8px; max-width:900px;">
+
+            </iframe>
+
+        </div>
+
+        <!-- TRAILER MODAL -->
+        <div id="trailerModal" class="trailer-modal">
+
+            <div class="trailer-content">
+
+                <button id="closeTrailer">&times;</button>
+
+                <iframe
+                    id="trailerIframe"
+                    src=""
+                    title="Movie Trailer"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+        
+<!-- EPISODE VIDEO MODAL -->
+
+<div id="episodeModal" class="trailer-modal">
+
+    <div class="trailer-content">
+
+        <button id="closeEpisode">&times;</button>
+
+        <iframe
+            id="episodeIframe"
+            src=""
+            title="Episode Player"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+</div>
+        
+
+    </main>
+
+    <div id="footer"></div>
+
+</body>
+</html>

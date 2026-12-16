@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies | StreamVerse</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/script.js" defer></script>
+     <script src="/js/movies-page.js" defer></script>
+</head>
+
+
+<body class="movies-page">
+<div id="header"></div>
+    <main>
+        <section class="movies-hero">
+            <div class="hero-content">
+                <p class="hero-tag">WELCOME TO STREAMVERSE</p>
+                <h1>Movies Worth<br>Watching</h1>
+                <p>Explore movies from your favourite categories.</p>
+                <a href="#movieCategories" class="hero-btn">
+                    Explore Movies
+                </a>
+            </div>
+        </section>
+        <section class="movie-categories" id="movieCategories">
+            <h2>Browse Categories</h2>
+            <div id="categoryButtons" class="category-list">
+                <button class="category-btn active" data-category="all">
+                    All Movies
+                </button>
+            </div>
+        </section>
+
+        <div id="loadingMessage" class="status-message">
+            Loading movies...
+        </div>
+
+        <div id="errorMessage" class="status-message" style="display:none"></div>
+
+        <div id="categorySections"></div>
+    </main>
+
+
+    <div id="footer"></div>
+
+</body>
+
+</html>
