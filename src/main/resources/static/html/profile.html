@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - StreamVerse</title>
+    <link rel="stylesheet" href="/css/profile.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+<header class="nav">
+    <a href="/index" class="logo">STREAM<span>VERSE</span></a>
+
+    <nav>
+        <a href="/index">Home</a>
+        <a href="/movies">Movies</a>
+        <a href="/series">Series</a>
+        <a href="/search">Search</a>
+        <a href="/watchlist">My List</a>
+    </nav>
+
+    <a href="/profile" class="profile-name">My Profile</a>
+</header>
+
+<div class="profile-container">
+
+    <h1>My Profile</h1>
+    <p class="subtitle">Manage your account information</p>
+
+    <div id="message"></div>
+
+    <div class="profile-card">
+
+        <h2>Personal Information</h2>
+
+        <form id="profileForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" readonly>
+
+            <label>Gender</label>
+            <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </div>
+
+    <div class="profile-card">
+
+        <h2>Change Password</h2>
+
+        <form id="passwordForm">
+
+            <label>Current Password</label>
+            <input type="password" id="currentPassword" required>
+
+            <label>New Password</label>
+            <input type="password" id="newPassword" required>
+
+            <label>Confirm New Password</label>
+            <input type="password" id="confirmPassword" required>
+
+            <button type="submit">Update Password</button>
+
+        </form>
+
+    </div>
+
+</div>
+ 
+
+
+<script>
+
+$(document).ready(function () {
+	 $("#footer").load("/html/footer.html", function (response, status, xhr) {
+
+	        if (status === "error") {
+	            console.error("Footer loading failed:", xhr.status);
+	        }
+
+	    });
+    function showMessage(message, success) {
+        $("#message")
+            .removeClass("success error")
+            .addClass(success ? "success" : "error")
+            .text(message);
+    }
+
+    // LOAD PROFILE
+    $.ajax({
+        url: "/api/user/profile",
+        type: "GET",
+        success: function (data) {
+            $("#name").val(data.name);
+            $("#email").val(data.email);
+            $("#gender").val(data.gender);
+        },
+        error: function () {
+            window.location.href = "/login";
+        }
+    });
+
+    // UPDATE PROFILE
+    $("#profileForm").submit(function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: "/api/user/profile",
+            type: "PUT",
+            contentType: "application/json",
+            data: JSON.stringify({
+                name: $("#name").val(),
+                gender: $("#gender").val()
+            }),
+            success: function (response) {
+                showMessage(response, true);
+            },
+            error: function (xhr) {
+                showMessage(xhr.responseText, false);
+            }
+        });
+    });
+
+    // CHANGE PASSWORD
+    $("#passwordForm").submit(function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: "/api/user/change-password",
+            type: "PUT",
+            contentType: "application/json",
+            data: JSON.stringify({
+                currentPassword: $("#currentPassword").val(),
+                newPassword: $("#newPassword").val(),
+                confirmPassword: $("#confirmPassword").val()
+            }),
+            success: function (response) {
+                showMessage(response, true);
+                $("#passwordForm")[0].reset();
+            },
+            error: function (xhr) {
+                showMessage(xhr.responseText, false);
+            }
+        });
+    });
+
+});
+
+</script>
+<div id="footer"></div>
+</body>
+</html>
